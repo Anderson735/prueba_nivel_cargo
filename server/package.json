@@ -1,0 +1,27 @@
+{
+  "name": "@banco/servidor",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "test": "vitest run",
+    "migrar": "tsx scripts/migrar.ts",
+    "semilla": "tsx scripts/semilla.ts",
+    "preparar-prueba": "tsx scripts/preparar-prueba.ts",
+    "rendimiento": "tsx scripts/rendimiento.ts"
+  },
+  "dependencies": {
+    "@banco/compartido": "*",
+    "fastify": "^5.2.1",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/pg": "^8.11.10",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.5"
+  }
+}
