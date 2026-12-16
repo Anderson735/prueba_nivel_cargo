@@ -1,0 +1,20 @@
+{
+  "name": "transferencias-interbancarias",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "start": "node scripts/levantar.mjs",
+    "test": "node scripts/testear.mjs",
+    "preparar-prueba": "npm run preparar-prueba -w server",
+    "semilla": "npm run semilla -w server",
+    "rendimiento": "npm run rendimiento -w server"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

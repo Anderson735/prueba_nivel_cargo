@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgres:16-alpine
+    # 50 débitos sobre la misma fila se confirman uno tras otro. Con fsync
+    # encendido, en este disco el percentil 95 queda justo por encima de 200 ms.
+    # El detalle y el trade-off están en DECISIONES.md (D de rendimiento).
+    command: ["postgres", "-c", "synchronous_commit=off"]
+    environment:
+      POSTGRES_USER: transferencias
+      POSTGRES_PASSWORD: transferencias
+      POSTGRES_DB: transferencias
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U transferencias -d transferencias"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+      start_period: 3s
+    volumes:
+      - transferencias_pg:/var/lib/postgresql/data
+
+volumes:
+  transferencias_pg:
